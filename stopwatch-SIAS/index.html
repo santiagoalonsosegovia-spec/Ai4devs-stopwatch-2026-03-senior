@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Cronómetro y cuenta atrás profesional, responsive y construido con JavaScript puro y Tailwind CSS."
+  />
+  <title>Tiempo Bajo Control | Cronómetro y Cuenta Atrás</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-zinc-200 text-zinc-900">
+  <main class="mx-auto flex min-h-screen w-full max-w-7xl flex-col px-4 py-6 sm:px-6 lg:px-8">
+    <header class="mb-6 text-center">
+      <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">
+        Tiempo Bajo Control
+      </h1>
+      <p class="mx-auto mt-3 max-w-3xl text-sm text-zinc-700 sm:text-base">
+        Un cronómetro y una cuenta atrás con presencia profesional, lectura clara y controles directos:
+        pensado para medir cada segundo sin complicaciones.
+      </p>
+    </header>
+
+    <section
+      class="mx-auto flex w-full max-w-6xl flex-1 flex-col rounded-[2rem] border-4 border-zinc-700 bg-zinc-100 p-4 shadow-xl sm:p-6"
+      aria-label="Aplicación de cronómetro y cuenta atrás"
+    >
+      <nav
+        class="mb-6 grid grid-cols-2 gap-3"
+        aria-label="Selector de modo"
+      >
+        <button
+          id="tab-stopwatch"
+          type="button"
+          class="rounded-2xl border-4 border-zinc-700 bg-zinc-900 px-4 py-3 text-sm font-bold uppercase tracking-wide text-white transition hover:opacity-90 focus:outline-none focus:ring-4 focus:ring-zinc-400"
+          aria-pressed="true"
+        >
+          Cronómetro
+        </button>
+        <button
+          id="tab-countdown"
+          type="button"
+          class="rounded-2xl border-4 border-zinc-700 bg-zinc-300 px-4 py-3 text-sm font-bold uppercase tracking-wide text-zinc-900 transition hover:opacity-90 focus:outline-none focus:ring-4 focus:ring-zinc-400"
+          aria-pressed="false"
+        >
+          Cuenta atrás
+        </button>
+      </nav>
+
+      <section
+        id="panel-stopwatch"
+        class="flex flex-1 flex-col"
+        aria-labelledby="tab-stopwatch"
+      >
+        <div
+          class="rounded-[2rem] border-4 border-zinc-700 bg-indigo-100 px-4 py-8 shadow-inner sm:px-8 sm:py-10"
+        >
+          <div class="flex flex-col items-center justify-center gap-2">
+            <p class="text-sm font-semibold uppercase tracking-[0.2em] text-zinc-600">
+              Cronómetro
+            </p>
+            <output
+              id="stopwatch-display"
+              class="font-mono text-5xl font-black tracking-wider sm:text-7xl lg:text-8xl"
+              aria-live="polite"
+            >
+              00:00:00
+            </output>
+          </div>
+        </div>
+
+        <div class="mt-6 grid grid-cols-2 gap-4">
+          <button
+            id="stopwatch-primary"
+            type="button"
+            class="min-h-[88px] rounded-[1.75rem] border-4 border-zinc-700 bg-lime-500 px-4 py-5 text-2xl font-bold shadow-md transition hover:scale-[1.01] hover:opacity-95 focus:outline-none focus:ring-4 focus:ring-lime-300 sm:text-3xl"
+          >
+            Start
+          </button>
+          <button
+            id="stopwatch-clear"
+            type="button"
+            class="min-h-[88px] rounded-[1.75rem] border-4 border-zinc-700 bg-red-500 px-4 py-5 text-2xl font-bold shadow-md transition hover:scale-[1.01] hover:opacity-95 focus:outline-none focus:ring-4 focus:ring-red-300 sm:text-3xl"
+          >
+            Clear
+          </button>
+        </div>
+      </section>
+
+      <section
+        id="panel-countdown"
+        class="hidden flex-1 flex-col"
+        aria-labelledby="tab-countdown"
+      >
+        <div
+          id="countdown-display-card"
+          class="rounded-[2rem] border-4 border-zinc-700 bg-indigo-100 px-4 py-8 shadow-inner transition-colors duration-300 sm:px-8 sm:py-10"
+        >
+          <div class="flex flex-col items-center justify-center gap-2">
+            <p class="text-sm font-semibold uppercase tracking-[0.2em] text-zinc-600">
+              Cuenta atrás
+            </p>
+            <output
+              id="countdown-display"
+              class="font-mono text-5xl font-black tracking-wider sm:text-7xl lg:text-8xl"
+              aria-live="polite"
+            >
+              00:00:00
+            </output>
+            <p
+              id="countdown-finish-message"
+              class="hidden text-lg font-extrabold uppercase tracking-[0.3em] text-orange-600"
+            >
+              FIN
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-6 grid grid-cols-3 gap-3">
+          <label class="flex flex-col gap-2">
+            <span class="text-sm font-semibold uppercase tracking-wide text-zinc-700">Horas</span>
+            <input
+              id="countdown-hours"
+              type="number"
+              min="0"
+              max="99"
+              inputmode="numeric"
+              value="0"
+              class="rounded-2xl border-4 border-zinc-700 bg-white px-4 py-3 text-center text-xl font-bold outline-none transition focus:ring-4 focus:ring-zinc-300"
+            />
+          </label>
+          <label class="flex flex-col gap-2">
+            <span class="text-sm font-semibold uppercase tracking-wide text-zinc-700">Minutos</span>
+            <input
+              id="countdown-minutes"
+              type="number"
+              min="0"
+              max="59"
+              inputmode="numeric"
+              value="8"
+              class="rounded-2xl border-4 border-zinc-700 bg-white px-4 py-3 text-center text-xl font-bold outline-none transition focus:ring-4 focus:ring-zinc-300"
+            />
+          </label>
+          <label class="flex flex-col gap-2">
+            <span class="text-sm font-semibold uppercase tracking-wide text-zinc-700">Segundos</span>
+            <input
+              id="countdown-seconds"
+              type="number"
+              min="0"
+              max="59"
+              inputmode="numeric"
+              value="0"
+              class="rounded-2xl border-4 border-zinc-700 bg-white px-4 py-3 text-center text-xl font-bold outline-none transition focus:ring-4 focus:ring-zinc-300"
+            />
+          </label>
+        </div>
+
+        <div class="mt-6 grid grid-cols-2 gap-4">
+          <button
+            id="countdown-primary"
+            type="button"
+            class="min-h-[88px] rounded-[1.75rem] border-4 border-zinc-700 bg-lime-500 px-4 py-5 text-2xl font-bold shadow-md transition hover:scale-[1.01] hover:opacity-95 focus:outline-none focus:ring-4 focus:ring-lime-300 sm:text-3xl"
+          >
+            Start
+          </button>
+          <button
+            id="countdown-clear"
+            type="button"
+            class="min-h-[88px] rounded-[1.75rem] border-4 border-zinc-700 bg-red-500 px-4 py-5 text-2xl font-bold shadow-md transition hover:scale-[1.01] hover:opacity-95 focus:outline-none focus:ring-4 focus:ring-red-300 sm:text-3xl"
+          >
+            Clear
+          </button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
