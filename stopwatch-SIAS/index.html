@@ -20,36 +20,42 @@
         Un cronómetro y una cuenta atrás con presencia profesional, lectura clara y controles directos:
         pensado para medir cada segundo sin complicaciones.
       </p>
-    </header>
+    </header> 
 
     <section
       class="mx-auto flex w-full max-w-6xl flex-1 flex-col rounded-[2rem] border-4 border-zinc-700 bg-zinc-100 p-4 shadow-xl sm:p-6"
       aria-label="Aplicación de cronómetro y cuenta atrás"
     >
-      <nav
-        class="mb-6 grid grid-cols-2 gap-3"
-        aria-label="Selector de modo"
-      >
-        <button
-          id="tab-stopwatch"
-          type="button"
-          class="rounded-2xl border-4 border-zinc-700 bg-zinc-900 px-4 py-3 text-sm font-bold uppercase tracking-wide text-white transition hover:opacity-90 focus:outline-none focus:ring-4 focus:ring-zinc-400"
-          aria-pressed="true"
+        <nav
+          class="mb-6 grid grid-cols-2 gap-3"
+          role="tablist"
+          aria-label="Selector de modo"
         >
-          Cronómetro
-        </button>
-        <button
-          id="tab-countdown"
-          type="button"
-          class="rounded-2xl border-4 border-zinc-700 bg-zinc-300 px-4 py-3 text-sm font-bold uppercase tracking-wide text-zinc-900 transition hover:opacity-90 focus:outline-none focus:ring-4 focus:ring-zinc-400"
-          aria-pressed="false"
-        >
-          Cuenta atrás
-        </button>
-      </nav>
+          <button
+            id="tab-stopwatch"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-stopwatch"
+            class="rounded-2xl border-4 border-zinc-700 bg-zinc-900 px-4 py-3 text-sm font-bold uppercase tracking-wide text-white transition hover:opacity-90 focus:outline-none focus:ring-4 focus:ring-zinc-400"
+          >
+            Cronómetro
+          </button>
 
+          <button
+            id="tab-countdown"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-countdown"
+            class="rounded-2xl border-4 border-zinc-700 bg-zinc-300 px-4 py-3 text-sm font-bold uppercase tracking-wide text-zinc-900 transition hover:opacity-90 focus:outline-none focus:ring-4 focus:ring-zinc-400"
+          >
+            Cuenta atrás
+          </button>
+        </nav>
       <section
         id="panel-stopwatch"
+        role="tabpanel"
         class="flex flex-1 flex-col"
         aria-labelledby="tab-stopwatch"
       >
@@ -90,6 +96,7 @@
 
       <section
         id="panel-countdown"
+        role="tabpanel"
         class="hidden flex-1 flex-col"
         aria-labelledby="tab-countdown"
       >

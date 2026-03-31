@@ -190,6 +190,7 @@
   class StopwatchService extends BaseTimer {
     constructor(onTick) {
       super();
+      this.hasStarted = false;
       this.elapsedSeconds = 0;
       this.pendingMilliseconds = 0;
       this.onTick = onTick;
@@ -201,17 +202,22 @@
         return;
       }
 
+      this.hasStarted = true;
       Logger.info('Cronómetro iniciado o reanudado.', { elapsedSeconds: this.elapsedSeconds });
 
       this.startInterval((elapsedMs) => {
         this.pendingMilliseconds += elapsedMs;
+        let didChange = false;
 
         while (this.pendingMilliseconds >= 1000) {
           this.elapsedSeconds += 1;
           this.pendingMilliseconds -= 1000;
+          didChange = true;
         }
 
-        this.onTick(this.elapsedSeconds);
+        if (didChange) {
+          this.onTick(this.elapsedSeconds);
+        }
       });
     }
 
@@ -227,6 +233,7 @@
 
     reset() {
       this.stopInterval();
+      this.hasStarted = false;
       this.elapsedSeconds = 0;
       this.pendingMilliseconds = 0;
       this.onTick(this.elapsedSeconds);
@@ -240,6 +247,7 @@
   class CountdownService extends BaseTimer {
     constructor(onTick, onFinish) {
       super();
+      this.hasStarted = false;
       this.remainingSeconds = 0;
       this.pendingMilliseconds = 0;
       this.onTick = onTick;
@@ -249,6 +257,7 @@
     setDuration(totalSeconds) {
       this.remainingSeconds = Math.max(0, Math.floor(totalSeconds));
       this.pendingMilliseconds = 0;
+      this.hasStarted = false;
       this.onTick(this.remainingSeconds);
       Logger.info('Duración de cuenta atrás configurada.', { totalSeconds: this.remainingSeconds });
     }
@@ -265,20 +274,24 @@
         return;
       }
 
+      this.hasStarted = true;
       Logger.info('Cuenta atrás iniciada o reanudada.', { remainingSeconds: this.remainingSeconds });
 
       this.startInterval((elapsedMs) => {
         this.pendingMilliseconds += elapsedMs;
+        let didChange = false;
 
         while (this.pendingMilliseconds >= 1000 && this.remainingSeconds > 0) {
           this.remainingSeconds -= 1;
           this.pendingMilliseconds -= 1000;
+          didChange = true;
         }
 
-        this.onTick(this.remainingSeconds);
-
+        if (didChange) {
+          this.onTick(this.remainingSeconds);
+        } 
         if (this.remainingSeconds <= 0) {
-          this.finish();
+         this.finish();
         }
       });
     }
@@ -295,6 +308,7 @@
 
     reset(totalSeconds = 0) {
       this.stopInterval();
+      this.hasStarted = false;
       this.remainingSeconds = Math.max(0, Math.floor(totalSeconds));
       this.pendingMilliseconds = 0;
       this.onTick(this.remainingSeconds);
@@ -446,8 +460,8 @@
       this.elements.panelStopwatch.classList.toggle('hidden', !isStopwatch);
       this.elements.panelCountdown.classList.toggle('hidden', isStopwatch);
 
-      this.elements.tabStopwatch.setAttribute('aria-pressed', String(isStopwatch));
-      this.elements.tabCountdown.setAttribute('aria-pressed', String(!isStopwatch));
+      this.elements.tabStopwatch.setAttribute('aria-selected', String(isStopwatch));
+      this.elements.tabCountdown.setAttribute('aria-selected', String(!isStopwatch));
 
       this.elements.tabStopwatch.className = isStopwatch
         ? 'rounded-2xl border-4 border-zinc-700 bg-zinc-900 px-4 py-3 text-sm font-bold uppercase tracking-wide text-white transition hover:opacity-90 focus:outline-none focus:ring-4 focus:ring-zinc-400'
@@ -476,7 +490,7 @@
         return;
       }
 
-      this.elements.stopwatchPrimary.textContent = this.stopwatchService.elapsedSeconds > 0 ? 'Resume' : 'Start';
+     this.elements.stopwatchPrimary.textContent = this.stopwatchService.hasStarted ? 'Resume' : 'Start';
     }
 
     updateCountdownPrimaryLabel() {
@@ -485,7 +499,10 @@
         return;
       }
 
-      this.elements.countdownPrimary.textContent = this.countdownService.remainingSeconds > 0 ? 'Resume' : 'Start';
+this.elements.countdownPrimary.textContent =
+  this.countdownService.hasStarted && this.countdownService.remainingSeconds > 0
+    ? 'Resume'
+    : 'Start';
     }
 
     handleCountdownFinish() {
@@ -495,7 +512,9 @@
       this.updateCountdownPrimaryLabel();
 
       Logger.info('Se muestra el estado final de la cuenta atrás.');
-      window.alert('FIN');
+      window.setTimeout(() => {
+        window.alert('FIN');
+      }, 0);
     }
 
     resetCountdownFeedback() {
