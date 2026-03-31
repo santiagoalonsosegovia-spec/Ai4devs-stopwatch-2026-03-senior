@@ -31,27 +31,29 @@
           role="tablist"
           aria-label="Selector de modo"
         >
-          <button
-            id="tab-stopwatch"
-            type="button"
-            role="tab"
-            aria-selected="true"
-            aria-controls="panel-stopwatch"
-            class="rounded-2xl border-4 border-zinc-700 bg-zinc-900 px-4 py-3 text-sm font-bold uppercase tracking-wide text-white transition hover:opacity-90 focus:outline-none focus:ring-4 focus:ring-zinc-400"
-          >
-            Cronómetro
-          </button>
+        <button
+          id="tab-stopwatch"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-stopwatch"
+          tabindex="0"
+          class="rounded-2xl border-4 border-zinc-700 bg-zinc-900 px-4 py-3 text-sm font-bold uppercase tracking-wide text-white transition hover:opacity-90 focus:outline-none focus:ring-4 focus:ring-zinc-400"
+        >
+          Cronómetro
+        </button>
 
-          <button
-            id="tab-countdown"
-            type="button"
-            role="tab"
-            aria-selected="false"
-            aria-controls="panel-countdown"
-            class="rounded-2xl border-4 border-zinc-700 bg-zinc-300 px-4 py-3 text-sm font-bold uppercase tracking-wide text-zinc-900 transition hover:opacity-90 focus:outline-none focus:ring-4 focus:ring-zinc-400"
-          >
-            Cuenta atrás
-          </button>
+        <button
+          id="tab-countdown"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-countdown"
+          tabindex="-1"
+          class="rounded-2xl border-4 border-zinc-700 bg-zinc-300 px-4 py-3 text-sm font-bold uppercase tracking-wide text-zinc-900 transition hover:opacity-90 focus:outline-none focus:ring-4 focus:ring-zinc-400"
+        >
+          Cuenta atrás
+        </button>
         </nav>
       <section
         id="panel-stopwatch"

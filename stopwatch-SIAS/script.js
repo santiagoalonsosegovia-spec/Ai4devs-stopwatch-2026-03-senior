@@ -463,6 +463,9 @@
       this.elements.tabStopwatch.setAttribute('aria-selected', String(isStopwatch));
       this.elements.tabCountdown.setAttribute('aria-selected', String(!isStopwatch));
 
+      this.elements.tabStopwatch.setAttribute('tabindex', isStopwatch ? '0' : '-1');
+      this.elements.tabCountdown.setAttribute('tabindex', isStopwatch ? '-1' : '0');
+
       this.elements.tabStopwatch.className = isStopwatch
         ? 'rounded-2xl border-4 border-zinc-700 bg-zinc-900 px-4 py-3 text-sm font-bold uppercase tracking-wide text-white transition hover:opacity-90 focus:outline-none focus:ring-4 focus:ring-zinc-400'
         : 'rounded-2xl border-4 border-zinc-700 bg-zinc-300 px-4 py-3 text-sm font-bold uppercase tracking-wide text-zinc-900 transition hover:opacity-90 focus:outline-none focus:ring-4 focus:ring-zinc-400';
